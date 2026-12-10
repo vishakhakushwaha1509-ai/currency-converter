@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="converter">
+    <header>
+      <h1>Currency converter</h1>
+      <p class="sub">Convert any amount using live exchange rates.</p>
+    </header>
+
+    <div class="field">
+      <label for="amount">Amount</label>
+      <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1" />
+    </div>
+
+    <div class="pair">
+      <div class="field">
+        <label for="from">From</label>
+        <select id="from" disabled><option>Loading…</option></select>
+      </div>
+
+      <button id="swap" class="swap" type="button" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+
+      <div class="field">
+        <label for="to">To</label>
+        <select id="to" disabled><option>Loading…</option></select>
+      </div>
+    </div>
+
+    <section class="result" aria-live="polite">
+      <p id="from-text" class="from-text">&nbsp;</p>
+      <p id="to-text" class="to-text">–</p>
+      <p id="rate-text" class="meta"></p>
+      <p id="updated-text" class="meta"></p>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
